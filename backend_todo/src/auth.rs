@@ -11,7 +11,7 @@ use uuid::Uuid;
 
 use crate::AppState;
 
-// ─── JWT Claims ─────────────────────────────────────────────────────────────
+// JWT Claims 
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Claims {
@@ -24,7 +24,7 @@ pub struct Claims {
     pub iat: usize,
 }
 
-// ─── Sign & Verify ───────────────────────────────────────────────────────────
+// Sign & Verify
 
 pub fn sign_token(
     user_id: Uuid,
@@ -60,7 +60,7 @@ pub fn verify_token(token: &str, secret: &str) -> Option<Claims> {
     .map(|data| data.claims)
 }
 
-// ─── Axum Extractor: AuthUser ─────────────────────────────────────────────────
+// Axum Extractor: AuthUser
 //
 // Dipakai di handler sebagai: AuthUser(claims): AuthUser
 // Otomatis validasi token dari header Authorization: Bearer <token>

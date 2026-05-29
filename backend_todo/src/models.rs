@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 use chrono::{DateTime, Utc, NaiveDate};
 
-// ─── Database row structs ───────────────────────────────────────────────────
+//Database row structs
 
 #[derive(Debug, Serialize, Deserialize, sqlx::FromRow)]
 pub struct Todo {
@@ -14,7 +14,7 @@ pub struct Todo {
 }
 
 
-// ─── Request body structs ───────────────────────────────────────────────────
+// Request body structs
 
 #[derive(Debug, Deserialize)]
 pub struct RegisterRequest {

@@ -14,7 +14,7 @@ use crate::{
     AppState,
 };
 
-// ─── GET /api/todos ───────────────────────────────────────────────────────────
+//GET /api/todos
 
 pub async fn get_todos(
     State(state): State<Arc<AppState>>,
@@ -42,7 +42,7 @@ pub async fn get_todos(
     Ok(Json(todos))
 }
 
-// ─── POST /api/todos ──────────────────────────────────────────────────────────
+// POST /api/todos 
 
 pub async fn create_todo(
     State(state): State<Arc<AppState>>,
@@ -92,7 +92,7 @@ pub async fn create_todo(
     Ok(Json(json!({"ok": true})))
 }
 
-// ─── PATCH /api/todos/:id ─────────────────────────────────────────────────────
+//PATCH /api/todos/:id 
 
 pub async fn update_todo(
     State(state): State<Arc<AppState>>,
@@ -128,7 +128,7 @@ pub async fn update_todo(
     Ok(Json(json!({"ok": true})))
 }
 
-// ─── DELETE /api/todos/:id ────────────────────────────────────────────────────
+// DELETE /api/todos/:id 
 
 pub async fn delete_todo(
     State(state): State<Arc<AppState>>,
@@ -162,7 +162,7 @@ pub async fn delete_todo(
     Ok(Json(json!({"ok": true})))
 }
 
-// ─── Helper ───────────────────────────────────────────────────────────────────
+// Helper
 
 fn parse_user_id(sub: &str) -> Result<Uuid, (StatusCode, Json<serde_json::Value>)> {
     Uuid::parse_str(sub).map_err(|_| {

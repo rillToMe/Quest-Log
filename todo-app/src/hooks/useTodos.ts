@@ -62,14 +62,14 @@ export function useTodos(token: string, onUnauthorized: OnUnauthorized) {
     })
     if (res.status === 401) { onUnauthorized(); return }
     if (!res.ok) console.error('Gagal hapus todo:', await res.text())
-    // Optimistic update: hapus langsung dari state
+
     setTodos(prev => prev.filter(t => t.id !== id))
   }
 
   const clearCompleted = async () => {
     const completedIds = todos.filter(t => t.is_completed).map(t => t.id)
     if (completedIds.length === 0) return
-    // Optimistic update dulu
+
     setTodos(prev => prev.filter(t => !t.is_completed))
     await Promise.all(
       completedIds.map(id =>
@@ -81,7 +81,6 @@ export function useTodos(token: string, onUnauthorized: OnUnauthorized) {
     )
   }
 
-  // Derived state
   const completedCount = todos.filter(t => t.is_completed).length
   const totalCount = todos.length
   const progressPercentage = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100)

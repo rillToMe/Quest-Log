@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use crate::{auth::sign_token, models::LoginRequest, models::RegisterRequest, AppState};
 
-// ─── POST /api/register ───────────────────────────────────────────────────────
+// POST /api/register 
 
 pub async fn register(
     State(state): State<Arc<AppState>>,
@@ -57,7 +57,7 @@ pub async fn register(
         })?
         .to_string();
 
-    // Insert user — pakai query non-macro agar tidak butuh DB saat compile
+    // Insert user - pakai query non-macro agar tidak butuh DB saat compile
     #[derive(sqlx::FromRow)]
     struct InsertedUser {
         id: uuid::Uuid,
@@ -99,7 +99,7 @@ pub async fn register(
     Ok(Json(json!({"token": token, "username": row.username})))
 }
 
-// ─── POST /api/login ──────────────────────────────────────────────────────────
+// POST /api/login 
 
 pub async fn login(
     State(state): State<Arc<AppState>>,

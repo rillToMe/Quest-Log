@@ -13,14 +13,14 @@ use sqlx::PgPool;
 use std::sync::Arc;
 use tower_http::cors::{AllowOrigin, CorsLayer};
 
-// ─── AppState ─────────────────────────────────────────────────────────────────
+// AppState
 
 pub struct AppState {
     pub pool: PgPool,
     pub jwt_secret: String,
 }
 
-// ─── Main ─────────────────────────────────────────────────────────────────────
+// Main
 
 #[tokio::main]
 async fn main() {
@@ -90,7 +90,7 @@ async fn main() {
     axum::serve(listener, app).await.unwrap();
 }
 
-// ─── Handlers inline ─────────────────────────────────────────────────────────
+// Handlers inline
 
 async fn health() -> Json<serde_json::Value> {
     Json(json!({"status": "ok", "service": "daily-quests-backend"}))

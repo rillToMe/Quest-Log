@@ -10,7 +10,6 @@ interface TodoItemProps {
 function formatDueDate(dateString: string | null): string | null {
   if (!dateString) return null
 
-  // Ganti '-' → '/' agar Date parsing aman di semua browser
   const due = new Date(dateString.replace(/-/g, '/'))
   const today = new Date()
   today.setHours(0, 0, 0, 0)
@@ -35,46 +34,42 @@ export default function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
 
   return (
     <li
-      className={`group flex items-center justify-between p-3.5 rounded-xl border transition-all duration-200 ${
-        todo.is_completed
-          ? 'bg-slate-50 border-slate-100'
-          : isOverdue
+      className={`group flex items-center justify-between p-3.5 rounded-xl border transition-all duration-200 ${todo.is_completed
+        ? 'bg-slate-50 border-slate-100'
+        : isOverdue
           ? 'bg-red-50/30 border-red-200 hover:border-red-300'
           : 'bg-white border-slate-200 hover:border-blue-300 hover:shadow-sm'
-      }`}
+        }`}
     >
       <div
         className="flex items-start gap-3 flex-1 cursor-pointer"
         onClick={() => onToggle(todo.id, todo.is_completed)}
       >
         <div
-          className={`mt-0.5 transition-colors ${
-            todo.is_completed
-              ? 'text-green-500'
-              : 'text-slate-300 group-hover:text-blue-400'
-          }`}
+          className={`mt-0.5 transition-colors ${todo.is_completed
+            ? 'text-green-500'
+            : 'text-slate-300 group-hover:text-blue-400'
+            }`}
         >
           {todo.is_completed ? <CheckCircle size={22} /> : <Circle size={22} />}
         </div>
         <div className="flex flex-col flex-1">
           <span
-            className={`transition-all ${
-              todo.is_completed
-                ? 'line-through text-slate-400'
-                : 'text-slate-700 font-medium'
-            }`}
+            className={`transition-all ${todo.is_completed
+              ? 'line-through text-slate-400'
+              : 'text-slate-700 font-medium'
+              }`}
           >
             {todo.task}
           </span>
           {formattedDate && (
             <span
-              className={`flex items-center gap-1 text-xs mt-1 ${
-                todo.is_completed
-                  ? 'text-slate-400'
-                  : isOverdue
+              className={`flex items-center gap-1 text-xs mt-1 ${todo.is_completed
+                ? 'text-slate-400'
+                : isOverdue
                   ? 'text-red-500 font-medium'
                   : 'text-slate-500'
-              }`}
+                }`}
             >
               <Calendar size={12} />
               {formattedDate}
